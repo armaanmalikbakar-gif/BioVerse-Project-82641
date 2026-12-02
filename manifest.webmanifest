@@ -1,0 +1,24 @@
+{
+  "name": "BioVerse — Discover the World of Life",
+  "short_name": "BioVerse",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5f8f5",
+  "theme_color": "#102f2b",
+  "description": "Explore animals, plants, birds, insects and microorganisms.",
+  "categories": [
+    "education",
+    "nature",
+    "science"
+  ],
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+const CACHE="bioverse-shell-v2";const CORE=["./","./index.html","./manifest.webmanifest","./icon.svg"];
+self.addEventListener("install",e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(CORE);await self.skipWaiting()})()));
+self.addEventListener("activate",e=>e.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim()})()));
+self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET"||new URL(r.url).origin!==self.location.origin)return;e.respondWith((async()=>{const cached=await caches.match(r);if(cached)return cached;try{const response=await fetch(r);if(response&&response.ok)(await caches.open(CACHE)).put(r,response.clone());return response}catch(err){return caches.match("./index.html")}})())});
