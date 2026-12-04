@@ -1,28 +1,37 @@
-BIOVERSE READY PACKAGE
+BIOVERSE — CURRENT PROJECT STATUS
 
-Repository me upload karne ke liye ZIP extract karke iske andar ki sab files/folders ko repository ke root me upload karein.
+Live website:
+https://armaanmalikbakar-gif.github.io/BioVerse-Project-82641/
 
-Website:
-- index.html, sw.js, manifest.webmanifest, icon.svg
-- .github/workflows/pages.yml GitHub Pages website deploy karega.
+Repository:
+https://github.com/armaanmalikbakar-gif/BioVerse-Project-82641
 
-Android:
-- BioVerse_Android/ Android WebView wrapper project hai.
-- .github/workflows/android.yml GitHub Actions se debug APK build karega.
-- Android app published GitHub Pages URL kholta hai:
-  https://armaanmalikbakar-gif.github.io/BioVerse-Project-82641/
+What is implemented in the current website:
+- Responsive English interface with six primary discovery categories.
+- Live biodiversity taxonomy search through the GBIF API.
+- Category filtering, accepted-name search, rank selection and pagination.
+- Species/taxon details from GBIF, including classification, available common names, descriptions, distributions, references, IUCN category when present and occurrence counts.
+- GBIF occurrence record links and openly licensed image retrieval.
+- Dark/light appearance, device-local saved species and a PWA app shell.
 
-Phone se steps:
-1. GitHub repo kholen: https://github.com/armaanmalikbakar-gif/BioVerse-Project-82641
-2. Add file > Upload files.
-3. ZIP extract karke uske andar ki sab files/folders select karke upload karein. ZIP file ko akela upload na karein.
-4. Commit changes.
-5. Settings > Pages me Build and deployment source GitHub Actions select karein.
-6. Actions tab me workflows chalne dein. Android workflow successful hone par run ke Artifacts se APK download karein.
+How to use:
+1. Open the live website link above.
+2. Search for a scientific or common name, or choose a category.
+3. Open a taxon card to see the available source data and references.
+4. Saved taxa and theme preference stay on this device/browser.
 
-IMPORTANT:
-- Assistant ne repo me upload nahi kiya; GitHub API ne permission 403 di.
-- APK abhi bana hua nahi hai. Workflow build karega.
-- Yeh WebView wrapper hai; pehle website deploy honi chahiye.
-- Website MVP me 8 sample entries hain; live AI/database nahi.
-- Public release se pehle facts, image rights, privacy, security aur real-device testing zaroori hai.
+Important:
+- This is a real-data build, not a sample catalogue. Search and detail data come from GBIF when online.
+- Some taxa do not have descriptions, distributions, references, common names or images. Missing information is shown as unavailable, not invented.
+- GBIF API endpoints and taxonomy versions are changing; the current v1 Species API is deprecated in favour of the Taxon API and requires a future migration.
+- Accounts, cloud database, cross-device saved lists, AI assistant and Hindi interface are not implemented yet.
+- BIOVERSE must not use the separate Firebase project created for Friends Book.
+- Do not publish API secrets in this public repository.
+- Do not call BIOVERSE production-complete until backend, security, accessibility, performance and real-device testing are complete.
+
+Development:
+- Main interface: index.html
+- PWA shell/cache: sw.js
+- Install metadata: manifest.webmanifest
+- Project status and implementation notes: README_HI.txt
+- GitHub Pages deployment workflow: .github/workflows/pages.yml
