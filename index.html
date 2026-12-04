@@ -55,10 +55,11 @@ body.dark .ai{background:#27343e}
  <button class="more" onclick="showMore()" id="moreBtn">＋ MORE CATEGORIES</button>
  <section class="panel" id="results" style="display:none"><div class="section-head"><h2 id="resultTitle">Search results</h2><span class="hint" id="resultHint"></span></div><div class="cards" id="speciesCards"></div></section>
  <section class="panel"><h3 id="quickTitle">लोकप्रिय खोजें</h3><div class="chips" id="quick"></div></section>
+ <section class="panel" id="savedPanel"><div class="section-head"><h2>Saved species</h2><span class="hint">This list stays on this device</span></div><div class="cards" id="savedCards"><div class="empty">No saved species yet. Open a species and choose Save.</div></div></section>
  <section class="ai"><h2 style="margin:0">BioVerse AI</h2><p id="aiText">जीवों के बारे में उपलब्ध नमूना जानकारी पूछें। यह offline demo है, live AI नहीं।</p><div class="chatrow"><input id="question" placeholder="जैसे: शेर कहाँ रहता है?" onkeydown="if(event.key==='Enter')askAI()"><button onclick="askAI()">पूछें ↗</button></div><div class="answer" id="answer"></div></section>
 </main>
 <footer>BioVerse MVP · शैक्षिक नमूना कैटलॉग। यह पूर्ण वैज्ञानिक डेटाबेस या विशेषज्ञ सलाह का विकल्प नहीं है। Live AI और verified citations शामिल नहीं हैं।</footer>
-<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="modalbox"><img id="modalImg" alt=""><div class="modalbody"><button class="close" onclick="closeModal()">बंद करें ✕</button><h2 id="modalName"></h2><i id="modalLatin"></i><p id="modalDesc"></p><div class="facts" id="facts"></div><p class="hint">नोट: यह prototype content है। अंतिम ऐप में हर तथ्य के साथ विश्वसनीय स्रोत और अपडेट की तारीख दी जाएगी।</p></div></div></div>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="modalbox"><img id="modalImg" alt=""><div class="modalbody"><button class="close" onclick="closeModal()">बंद करें ✕</button><h2 id="modalName"></h2><i id="modalLatin"></i><p id="modalDesc"></p><div class="facts" id="facts"></div><p><button class="primary" id="saveSpecies" type="button">Save species</button> <span class="status" id="saveStatus" aria-live="polite"></span></p><p class="hint">नोट: यह prototype content है। अंतिम ऐप में हर तथ्य के साथ विश्वसनीय स्रोत और अपडेट की तारीख दी जाएगी।</p></div></div></div>
 <script>
 const data=[
  {name:"शेर",en:"Lion",latin:"Panthera leo",cat:"Animals",img:"https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=800",desc:"शेर एक बड़ा सामाजिक बिल्ली-परिवार का शिकारी है। यह मुख्यतः अफ्रीका में पाया जाता है; एशियाई शेर की छोटी आबादी भारत के गिर क्षेत्र में रहती है।",diet:"मांसाहारी",home:"अफ्रीकी सवाना; भारत का गिर",life:"जंगल में लगभग 10–15 वर्ष"},
@@ -97,4 +98,35 @@ function setLang(){lang=document.getElementById("lang").value;document.getElemen
 function renderQuick(){document.getElementById("quick").innerHTML=data.slice(0,6).map(x=>`<button class="chip" onclick="openSpecies('${x.en}')">${lang==='hi'?x.name:x.en}</button>`).join("")}
 document.getElementById("lang").addEventListener("change",setLang);renderCats();renderQuick();
 </script>
-<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script></body></html>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script><script>
+
+const SAVED_KEY = "bioverse-saved-species-v1";
+function readSaved(){try{return JSON.parse(localStorage.getItem(SAVED_KEY)||"[]")}catch(e){return []}}
+function writeSaved(items){try{localStorage.setItem(SAVED_KEY,JSON.stringify(items));return true}catch(e){return false}}
+function refreshSaved(){
+ const ids=readSaved();
+ const list=data.filter(x=>ids.includes(x.en));
+ const host=document.getElementById("savedCards");
+ if(!list.length){host.innerHTML='<div class="empty">No saved species yet. Open a species and choose Save.</div>';return}
+ host.innerHTML=list.map(x=>'<article class="species" role="button" tabindex="0" data-open="'+x.en+'"><img loading="lazy" src="'+x.img+'" alt="'+x.en+'"><div><b>'+x.name+' / '+x.en+'</b><small>'+x.latin+'</small></div></article>').join("");
+ host.querySelectorAll("[data-open]").forEach(el=>{el.addEventListener("click",()=>openSpecies(el.dataset.open));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openSpecies(el.dataset.open)}})});
+}
+const originalOpenSpecies = openSpecies;
+openSpecies = function(en){
+ originalOpenSpecies(en);
+ const saved=readSaved().includes(en);
+ const btn=document.getElementById("saveSpecies");
+ btn.textContent=saved?"Remove from saved":"Save species";
+ btn.onclick=function(){
+  let ids=readSaved();
+  ids=saved?ids.filter(v=>v!==en):ids.concat(en);
+  if(!writeSaved(ids)){document.getElementById("saveStatus").textContent="Storage unavailable on this device.";return}
+  document.getElementById("saveStatus").textContent=saved?"Removed from saved list.":"Saved on this device.";
+  btn.textContent=saved?"Save species":"Remove from saved";
+  refreshSaved();
+ };
+ document.getElementById("saveStatus").textContent="";
+};
+refreshSaved();
+
+</script></body></html>
