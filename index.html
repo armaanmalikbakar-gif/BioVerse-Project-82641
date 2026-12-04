@@ -10,7 +10,7 @@
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 header{background:linear-gradient(125deg,#3d4852,#788590);color:white;padding:22px max(18px,calc((100% - 1120px)/2)) 28px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:27px;font-weight:850;letter-spacing:2px}.tag{font-size:11px;letter-spacing:2px;color:#e0e5e9}
-select,button,input{font:inherit}select{border:1px solid #ffffff55;border-radius:10px;background:#ffffff18;color:white;padding:8px 10px}select option{color:#26313a}
+select,button,input{font:inherit}.header-actions{display:flex;align-items:center;gap:8px}.theme-toggle{border:1px solid #ffffff55;border-radius:10px;background:#ffffff18;color:white;padding:8px 10px;cursor:pointer}.globe-o{display:inline-flex;width:.9em;height:.9em;vertical-align:-.08em;margin:0 .015em}.globe-o svg{width:100%;height:100%}select{border:1px solid #ffffff55;border-radius:10px;background:#ffffff18;color:white;padding:8px 10px}select option{color:#26313a}
 .hero{max-width:1120px;margin:24px auto 0}.hero h1{font-size:clamp(27px,5vw,43px);line-height:1.12;margin:0 0 8px}.hero p{color:#d4e9df;margin:0 0 18px}
 .search{display:flex;background:white;border-radius:14px;padding:6px;max-width:720px;box-shadow:0 10px 28px #09261d33}.search input{border:0;outline:0;flex:1;min-width:0;padding:12px;color:#26313a}.search button,.primary{border:0;border-radius:10px;background:#586875;color:white;padding:11px 17px;font-weight:700;cursor:pointer}
 main{max-width:1120px;margin:26px auto;padding:0 18px 50px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:24px 0 13px}.section-head h2{margin:0;font-size:21px}.hint{color:var(--muted);font-size:13px}
@@ -22,6 +22,18 @@ main{max-width:1120px;margin:26px auto;padding:0 18px 50px}.section-head{display
 .ai{background:#3d4852;color:white;border-radius:17px;padding:18px;margin-top:20px}.ai p{color:#c9e1d5;margin:5px 0 12px}.chatrow{display:flex;gap:8px}.chatrow input{flex:1;min-width:0;border:0;border-radius:10px;padding:12px}.chatrow button{background:#c7d0d7;color:#26313a;border:0;border-radius:10px;padding:0 15px;font-weight:750;cursor:pointer}.answer{display:none;background:#56636e;border-radius:11px;padding:12px;margin-top:12px;color:#f3fff8}
 footer{border-top:1px solid var(--line);padding:22px 18px;text-align:center;color:var(--muted);font-size:12px}
 .modal{display:none;position:fixed;inset:0;background:#061a15aa;z-index:5;padding:20px;overflow:auto}.modalbox{max-width:700px;margin:5vh auto;background:white;border-radius:18px;overflow:hidden}.modalbox img{width:100%;height:240px;object-fit:cover}.modalbody{padding:20px}.close{float:right;border:0;background:#e8ecef;border-radius:9px;padding:7px 12px;cursor:pointer}.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}.fact{background:#edf0f2;padding:12px;border-radius:10px}.fact small{display:block;color:var(--muted)}
+:root{color-scheme:light}
+body.dark{--ink:#e5eaee;--muted:#aab5be;--paper:#171d22;--line:#39434b;--white:#222b32;background:var(--paper);color:var(--ink)}
+body.dark .news{background:#222c33;border-color:#39434b;color:#d8e0e6}
+body.dark .tile{background:#273139;border-color:#39434b}
+body.dark .panel,body.dark .species{background:#222b32;border-color:#39434b;color:var(--ink)}
+body.dark .chip,body.dark .more{background:#273139;border-color:#46525c;color:#e5eaee}
+body.dark .fact{background:#303b44}
+body.dark .empty{background:#222b32;border-color:#46525c}
+body.dark footer{border-color:#39434b}
+body.dark .search{background:#222b32}
+body.dark .search input,body.dark .chatrow input{background:#222b32;color:#e5eaee}
+body.dark .ai{background:#27343e}
 @media(max-width:650px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}.tile,.tile img{min-height:130px;height:130px}.cards{grid-template-columns:repeat(2,1fr)}.brand{font-size:22px}.facts{grid-template-columns:1fr 1fr}}
 @media(max-width:390px){.cards{grid-template-columns:1fr}.top{align-items:flex-start}}
  :focus-visible{outline:3px solid #e6ad42;outline-offset:3px}.empty{grid-column:1/-1;padding:22px;text-align:center;background:#f7faf7;border:1px dashed #b8cbbf;border-radius:12px;color:var(--muted)}.status{font-size:12px;color:var(--muted);margin-top:8px}
@@ -29,8 +41,8 @@ footer{border-top:1px solid var(--line);padding:22px 18px;text-align:center;colo
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#68737d"></head>
 <body>
 <header>
- <div class="top"><div><div class="brand">BIOVERSE</div><div class="tag">DISCOVER THE WORLD OF LIFE</div></div>
- <select id="lang" aria-label="Language"><option value="hi">हिन्दी</option><option value="en">English</option></select></div>
+ <div class="top"><div><div class="brand">BI<span class="globe-o" aria-label="Earth globe"><svg viewBox="0 0 40 40" role="img" aria-label="Earth"><circle cx="20" cy="20" r="18" fill="#aebbc5" stroke="#e8eef2" stroke-width="1.5"/><path d="M9 10l5-3 4 2 1 4-3 2-1 5-4-1-3-5zm14-3 5 1 4 5-2 3-4-1-3-4zm-4 15 5-2 4 3-1 6-4 4-4-3-2-5z" fill="#536c7c"/><path d="M3 20a17 17 0 0 0 34 0M20 2a17 17 0 0 1 0 36M20 2a17 17 0 0 0 0 36" fill="none" stroke="#e8eef2" stroke-width="1" opacity=".65"/></svg></span>VERSE</div><div class="tag">DISCOVER THE WORLD OF LIFE</div></div>
+ <div class="header-actions"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode">Dark mode</button><select id="lang" aria-label="Language"><option value="hi">हिन्दी</option><option value="en">English</option></select></div>
  <div class="hero"><h1 id="headline">धरती पर जीवन की दुनिया खोजें</h1><p id="subhead">जानवरों, पौधों और सूक्ष्मजीवों के बारे में जानें।</p>
   <div class="search"><input id="search" placeholder="किसी जीव का नाम खोजें… / Search life on Earth" onkeydown="if(event.key==='Enter')doSearch()"><button onclick="doSearch()" id="searchBtn">खोजें</button></div>
  </div>
@@ -54,7 +66,7 @@ const data=[
  {name:"बाघ",en:"Tiger",latin:"Panthera tigris",cat:"Animals",img:"https://images.unsplash.com/photo-1561731216-c3a4d99437d5?w=800",desc:"बाघ एकाकी रहने वाला बड़ा शिकारी है। इसकी धारियाँ हर व्यक्ति में अलग होती हैं।",diet:"मांसाहारी",home:"एशिया के जंगल और घासभूमि",life:"लगभग 10–15 वर्ष"},
  {name:"मोर",en:"Peacock",latin:"Pavo cristatus",cat:"Birds",img:"https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=800",desc:"भारतीय मोर अपने रंगीन पंखों और आकर्षक प्रणय-प्रदर्शन के लिए जाना जाता है।",diet:"बीज, फल, कीट",home:"भारतीय उपमहाद्वीप",life:"लगभग 10–20 वर्ष"},
  {name:"डॉल्फिन",en:"Dolphin",latin:"Delphinidae",cat:"Marine Life",img:"https://images.unsplash.com/photo-1607153333879-c174d265f1d2?w=800",desc:"डॉल्फिन बुद्धिमान समुद्री स्तनधारी हैं। वे ध्वनि और प्रतिध्वनि के सहारे अपने आसपास की चीजें पहचानती हैं।",diet:"मछली और स्क्विड",home:"दुनिया के कई समुद्र और नदियाँ",life:"प्रजाति के अनुसार अलग-अलग"},
- {name:"कछुआ",en:"Sea turtle",latin:"Chelonioidea",cat:"Aquatic Life",img:"https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?w=800",desc:"समुद्री कछुए समुद्र में रहते हैं, लेकिन अंडे देने के लिए मादाएँ अक्सर रेतीले समुद्र तटों पर लौटती हैं।",diet:"प्रजाति के अनुसार पौधे, जेलीफ़िश या अन्य जीव",home:"उष्णकटिबंधीय और समशीतोष्ण महासागर",life:"कई दशकों तक"},
+ {name:"कछुआ",en:"Sea turtle",latin:"Chelonioidea",cat:"Marine Life",img:"https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?w=800",desc:"समुद्री कछुए समुद्र में रहते हैं, लेकिन अंडे देने के लिए मादाएँ अक्सर रेतीले समुद्र तटों पर लौटती हैं।",diet:"प्रजाति के अनुसार पौधे, जेलीफ़िश या अन्य जीव",home:"उष्णकटिबंधीय और समशीतोष्ण महासागर",life:"कई दशकों तक"},
  {name:"तितली",en:"Butterfly",latin:"Lepidoptera",cat:"Insects",img:"https://images.unsplash.com/photo-1444927714506-8492d94b5ba0?w=800",desc:"तितलियाँ पूर्ण कायांतरण से गुजरती हैं: अंडा, लार्वा, प्यूपा और वयस्क। कई पौधों के परागण में मदद करती हैं।",diet:"लार्वा पत्तियाँ; वयस्क प्रायः रस",home:"दुनिया के अनेक स्थलीय आवास",life:"प्रजाति के अनुसार कुछ दिन से महीनों तक"},
  {name:"सूरजमुखी",en:"Sunflower",latin:"Helianthus annuus",cat:"Plants",img:"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=800",desc:"सूरजमुखी एक फूलदार पौधा है। इसके बीज भोजन और तेल के लिए उपयोग किए जाते हैं।",diet:"प्रकाश संश्लेषण",home:"मूल रूप से उत्तर अमेरिका; अब विश्वभर में उगाया जाता है",life:"आमतौर पर एक-वर्षीय"},
  {name:"यीस्ट",en:"Yeast",latin:"Saccharomyces cerevisiae",cat:"Microbes",img:"https://images.unsplash.com/photo-1576086213369-97a306d36557?w=800",desc:"यीस्ट एक कोशिकीय कवक है। कुछ प्रजातियाँ रोटी फूलाने और किण्वन में उपयोग होती हैं।",diet:"शर्करा और अन्य पोषक पदार्थ",home:"फल, मिट्टी और अन्य वातावरण",life:"परिस्थितियों पर निर्भर"}
@@ -68,6 +80,10 @@ const cats=[
  ["MORE","अन्य श्रेणियाँ","https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=700"]
 ];
 let lang="hi";
+const themeToggle=document.getElementById("themeToggle");
+function applyTheme(theme){document.body.classList.toggle("dark",theme==="dark");themeToggle.textContent=theme==="dark"?"Light mode":"Dark mode";themeToggle.setAttribute("aria-label",theme==="dark"?"Switch to light mode":"Switch to dark mode");try{localStorage.setItem("bioverse-theme",theme)}catch(e){}}
+let savedTheme="light";try{savedTheme=localStorage.getItem("bioverse-theme")||"light"}catch(e){}applyTheme(savedTheme);
+themeToggle.addEventListener("click",()=>applyTheme(document.body.classList.contains("dark")?"light":"dark"));
 function renderCats(){document.getElementById("categories").innerHTML=cats.map(c=>`<div class="tile" onclick="showCategory('${c[0]}')"><img src="${c[2]}" alt="${c[1]}" onerror="this.style.display='none'"><span>${lang==='hi'?c[1]:c[0]}</span></div>`).join("")}
 function showMore(){const old=document.getElementById("extraCategories");if(old){old.remove();return}const extras=["Plants","Trees","Flowers","Fungi","Algae","Amphibians","Invertebrates","Extinct Species","Dinosaurs & Prehistory","Fossils","Cells & Biology","DNA & Genetics","Evolution"];const panel=document.createElement("section");panel.className="panel";panel.id="extraCategories";panel.innerHTML='<h3>More categories</h3><div class="chips">'+extras.map(x=>`<button class="chip" type="button" onclick="showCategory('${x}')">${x}</button>`).join("")+'</div><p class="status">Planned topics; the current sample catalogue has no entries for these categories yet.</p>';document.getElementById("moreBtn").insertAdjacentElement("afterend",panel)}
 function showCategory(cat){const items=cat==="MORE"?data.filter(x=>!["Animals","Birds","Marine Life","Insects","Microbes"].includes(x.cat)):data.filter(x=>x.cat===cat);renderResults(cat,items)}
