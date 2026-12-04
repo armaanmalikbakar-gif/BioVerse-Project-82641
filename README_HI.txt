@@ -1,43 +1,45 @@
-BIOVERSE — LIVE BIODIVERSITY WEB APP
+BIOVERSE — LIVE BIODIVERSITY WEBSITE
 
 Current implementation
-- English-first, responsive website with a gray/silver visual theme and dark mode.
+- Responsive gray/silver interface with dark and light themes.
+- English is the first-visit default. A language selector offers English, Hindi, Bengali, Spanish, French, German, Arabic, Portuguese, Chinese, Japanese and Russian. Selected language is stored on this device. Interface translation is partial; not every dynamic message or GBIF-provided description is translated.
 - Six homepage categories: Animals, Birds, Marine Life, Insects, Microbes and MORE.
-- Live taxonomic search through the GBIF API (no bundled example species).
-- Accepted-name search, category filtering, rank filter and pagination.
-- Taxon detail view: scientific name, hierarchy, English vernacular name when supplied, rank, kingdom, family, genus, IUCN category when supplied, GBIF occurrence-record count, descriptions, distributions and references when GBIF has those fields.
-- Image lookup from GBIF occurrence records. The UI only displays image records whose licence string indicates CC0 or CC BY 4.0; individual credits/licences are shown in the detail view when supplied.
-- Device-local saved taxa and theme preference.
-- Progressive Web App manifest and service-worker cache for the application shell.
+- Live taxonomic search and category filters using GBIF public data; no bundled demo species.
+- Accepted-name search, rank filter and pagination.
+- Taxon details can include scientific classification, English vernacular name, descriptions, distributions, references, IUCN category and occurrence counts when GBIF supplies them.
+- Occurrence records link to GBIF. Image retrieval filters for CC0 / CC BY 4.0 licence labels and displays available credit/licence information.
+- Saved taxa and theme/language preferences are stored locally on the current device.
+- Basic PWA manifest and service-worker application-shell caching.
 
-Live data source
+Data source and limitations
 - GBIF API: https://api.gbif.org/
-- API reference: https://techdocs.gbif.org/en/openapi/
-- GBIF says its Taxon API replaces the deprecated Species API. The current implementation uses GBIF's stable v1 species/taxon-name and occurrence endpoints and should be migrated to the current Taxon API before a long-term production release.
-- GBIF API results can omit fields when the source checklist does not provide them. Missing values are displayed as unavailable rather than invented.
-- Image licences and attribution vary by occurrence record. Always retain the record-level licence and credit information.
+- Official API reference: https://techdocs.gbif.org/en/openapi/
+- The current code still uses GBIF Species API endpoints. GBIF documents the Taxon API as the replacement for the deprecated Species API; migration and regression testing remain required.
+- Data fields, descriptions, images and licences depend on the underlying checklist/occurrence publisher. Missing data is not fabricated.
+- Marine habitat and higher-taxon category filters require full live testing across taxa.
 
-Important scope — not complete production release yet
-- No account creation, sign-in, cloud database or cross-device synchronisation.
-- Saved taxa currently remain in the browser on the current device.
-- No live AI assistant, image identification, editorial research feed, conservation maps or species comparison yet.
-- Hindi UI translation is not currently connected; the interface is English.
-- Marine habitat filtering and taxonomy group coverage depend on the GBIF Backbone data and need live end-to-end testing.
-- This static GitHub Pages deployment has no private server-side secrets or API keys. Do not add private AI/API credentials to client-side files.
-- BIOVERSE must not use the separate Firebase project created for Friends Book. A different backend decision and configuration are required before cloud accounts/database features can be built.
+Not yet a complete production platform
+- No user registration, sign-in, cloud database or cross-device synchronisation.
+- Saved taxa are local to the browser/device only.
+- No connected AI assistant, species comparison, interactive distribution maps, full research feed or image identification.
+- MORE currently represents plants and fungi only; the additional requested subcategories are not yet built.
+- Full translation coverage, accessibility, privacy, performance, security and real-device end-to-end testing remain outstanding.
+- The website is a static GitHub Pages app. Never place private API credentials in browser JavaScript.
+- BIOVERSE must not use the separate Firebase project created for Friends Book. A separate backend decision/configuration is required for cloud features.
 
 Local development
-1. Clone or download this repository.
-2. Serve the repository root over localhost (for example, with any static HTTP server).
+1. Clone or download the repository.
+2. Serve the repository root using a local static web server.
 3. Open the local URL in a modern browser.
-4. Search a scientific name or choose one of the six categories. An internet connection is required for live GBIF records and photos.
+4. Use an internet connection for live GBIF records and images.
 
 Deployment
-- GitHub Actions workflow: .github/workflows/pages.yml
-- Published site: https://armaanmalikbakar-gif.github.io/BioVerse-Project-82641/
+- GitHub Pages site: https://armaanmalikbakar-gif.github.io/BioVerse-Project-82641/
+- Repository: https://github.com/armaanmalikbakar-gif/BioVerse-Project-82641
 
-Before describing BIOVERSE as complete
-- Migrate taxon data calls to the current GBIF Taxon API.
-- Add and verify a proper cloud database/authentication provider without reusing the Friends Book Firebase project.
-- Complete real-device functional, accessibility, privacy, performance and offline tests.
-- Add the remaining requested features using real integrations, never fake/demo responses.
+Production release checklist
+- Migrate to the current GBIF Taxon API and regression-test every data view.
+- Configure a separate secure backend for accounts/cloud data only after the owner selects and configures a provider.
+- Implement remaining requested features.
+- Complete browser/device, accessibility, privacy, security and performance testing.
+- Do not describe this current build as production-complete until those items are verified.
