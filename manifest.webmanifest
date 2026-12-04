@@ -1,13 +1,13 @@
 {
-  "name": "BioVerse — Discover the World of Life",
-  "short_name": "BioVerse",
+  "name": "BIOVERSE — Discover the World of Life",
+  "short_name": "BIOVERSE",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#f5f8f5",
-  "theme_color": "#102f2b",
-  "description": "Explore animals, plants, birds, insects and microorganisms.",
+  "background_color": "#eef1f3",
+  "theme_color": "#68737d",
+  "description": "Explore live biodiversity taxonomy and occurrence records from GBIF.",
   "categories": [
     "education",
     "nature",
