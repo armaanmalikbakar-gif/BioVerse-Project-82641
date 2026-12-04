@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -42,7 +42,7 @@ body.dark .ai{background:#27343e}
 <body>
 <header>
  <div class="top"><div><div class="brand">BI<span class="globe-o" aria-label="Earth globe"><svg viewBox="0 0 40 40" role="img" aria-label="Earth"><circle cx="20" cy="20" r="18" fill="#aebbc5" stroke="#e8eef2" stroke-width="1.5"/><path d="M9 10l5-3 4 2 1 4-3 2-1 5-4-1-3-5zm14-3 5 1 4 5-2 3-4-1-3-4zm-4 15 5-2 4 3-1 6-4 4-4-3-2-5z" fill="#536c7c"/><path d="M3 20a17 17 0 0 0 34 0M20 2a17 17 0 0 1 0 36M20 2a17 17 0 0 0 0 36" fill="none" stroke="#e8eef2" stroke-width="1" opacity=".65"/></svg></span>VERSE</div><div class="tag">DISCOVER THE WORLD OF LIFE</div></div>
- <div class="header-actions"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode">Dark mode</button><select id="lang" aria-label="Language"><option value="hi">हिन्दी</option><option value="en">English</option></select></div>
+ <div class="header-actions"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode">Dark mode</button><select id="lang" aria-label="Language"><option value="hi">हिन्दी</option><option value="en" selected>English</option></select></div>
  <div class="hero"><h1 id="headline">धरती पर जीवन की दुनिया खोजें</h1><p id="subhead">जानवरों, पौधों और सूक्ष्मजीवों के बारे में जानें।</p>
   <div class="search"><input id="search" placeholder="किसी जीव का नाम खोजें… / Search life on Earth" onkeydown="if(event.key==='Enter')doSearch()"><button onclick="doSearch()" id="searchBtn">खोजें</button></div>
  </div>
@@ -80,7 +80,7 @@ const cats=[
  ["Microbes","सूक्ष्मजीव","https://images.unsplash.com/photo-1576086213369-97a306d36557?w=700"],
  ["MORE","अन्य श्रेणियाँ","https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=700"]
 ];
-let lang="hi";
+let lang="en";
 const themeToggle=document.getElementById("themeToggle");
 function applyTheme(theme){document.body.classList.toggle("dark",theme==="dark");themeToggle.textContent=theme==="dark"?"Light mode":"Dark mode";themeToggle.setAttribute("aria-label",theme==="dark"?"Switch to light mode":"Switch to dark mode");try{localStorage.setItem("bioverse-theme",theme)}catch(e){}}
 let savedTheme="light";try{savedTheme=localStorage.getItem("bioverse-theme")||"light"}catch(e){}applyTheme(savedTheme);
@@ -96,7 +96,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 function askAI(){const q=document.getElementById("question").value.trim();if(!q)return;const match=data.find(x=>(q.toLowerCase().includes(x.en.toLowerCase())||q.includes(x.name)));let msg=match?`${match.name} (${match.latin}): ${match.desc} भोजन: ${match.diet}। निवास: ${match.home}। यह demo में उपलब्ध नमूना जानकारी है; इसे पूर्ण वैज्ञानिक सलाह न मानें।`:"इस MVP में live AI कनेक्शन उपलब्ध नहीं है। अभी केवल catalogue की नमूना जानकारी दिखाई जा सकती है।";const a=document.getElementById("answer");a.textContent=msg;a.style.display="block"}
 function setLang(){lang=document.getElementById("lang").value;document.getElementById("headline").textContent=lang==='hi'?"धरती पर जीवन की दुनिया खोजें":"Discover the world of life on Earth";document.getElementById("subhead").textContent=lang==='hi'?"जानवरों, पौधों और सूक्ष्मजीवों के बारे में जानें।":"Explore animals, plants and microorganisms.";document.getElementById("searchBtn").textContent=lang==='hi'?"खोजें":"Search";document.getElementById("explore").textContent=lang==='hi'?"Categories खोजें":"Explore categories";document.getElementById("latest").textContent=lang==='hi'?"ताज़ा खोजें":"Latest discoveries";document.getElementById("quickTitle").textContent=lang==='hi'?"लोकप्रिय खोजें":"Popular searches";document.getElementById("aiText").textContent=lang==='hi'?"जीवों के बारे में उपलब्ध नमूना जानकारी पूछें। यह offline demo है, live AI नहीं।":"Ask anything about life. This is an early demo with sample answers.";renderCats();renderQuick()}
 function renderQuick(){document.getElementById("quick").innerHTML=data.slice(0,6).map(x=>`<button class="chip" onclick="openSpecies('${x.en}')">${lang==='hi'?x.name:x.en}</button>`).join("")}
-document.getElementById("lang").addEventListener("change",setLang);renderCats();renderQuick();
+document.getElementById("lang").addEventListener("change",setLang);setLang();
 </script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script><script>
 
