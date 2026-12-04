@@ -1,37 +1,32 @@
-BIOVERSE — CURRENT PROJECT STATUS
+BIOVERSE — PROJECT STATUS
 
-Live website:
+Website:
 https://armaanmalikbakar-gif.github.io/BioVerse-Project-82641/
 
-Repository:
+Source repository:
 https://github.com/armaanmalikbakar-gif/BioVerse-Project-82641
 
-What is implemented in the current website:
-- Responsive English interface with six primary discovery categories.
-- Live biodiversity taxonomy search through the GBIF API.
-- Category filtering, accepted-name search, rank selection and pagination.
-- Species/taxon details from GBIF, including classification, available common names, descriptions, distributions, references, IUCN category when present and occurrence counts.
-- GBIF occurrence record links and openly licensed image retrieval.
-- Dark/light appearance, device-local saved species and a PWA app shell.
+Implemented in the current code:
+- Responsive gray/silver interface and dark/light theme.
+- English-first interface with 10 additional language choices (11 total); selected language is saved locally. Translation coverage is partial.
+- Six homepage categories.
+- Live GBIF taxonomic search, category filters, rank selection and pagination.
+- Taxon detail records with available classification, descriptions, distribution, references, occurrence counts and GBIF links.
+- Open-licence-filtered occurrence images where available.
+- Device-local saved taxa and PWA shell caching.
+
+Important limitations:
+- A language dictionary initialization bug was fixed in the latest source commit; JavaScript syntax and static checks pass. This does not replace browser-based end-to-end testing.
+- GBIF Species API migration to the current Taxon API remains outstanding.
+- Accounts, cloud database, cross-device saved lists and AI assistant are not implemented.
+- Species comparison, distribution maps, expanded MORE categories and full translation coverage remain outstanding.
+- No Firebase project for BIOVERSE is configured. Do not use the separate Friends Book Firebase project.
+- No full production security, accessibility, performance or real-device verification has been completed.
 
 How to use:
-1. Open the live website link above.
-2. Search for a scientific or common name, or choose a category.
-3. Open a taxon card to see the available source data and references.
-4. Saved taxa and theme preference stay on this device/browser.
+1. Open the website link.
+2. Search for a taxon name or select one of the six categories.
+3. Open a result to view the source information supplied by GBIF.
+4. Change the language only if desired; English is the initial default.
 
-Important:
-- This is a real-data build, not a sample catalogue. Search and detail data come from GBIF when online.
-- Some taxa do not have descriptions, distributions, references, common names or images. Missing information is shown as unavailable, not invented.
-- GBIF API endpoints and taxonomy versions are changing; the current v1 Species API is deprecated in favour of the Taxon API and requires a future migration.
-- Accounts, cloud database, cross-device saved lists, AI assistant and Hindi interface are not implemented yet.
-- BIOVERSE must not use the separate Firebase project created for Friends Book.
-- Do not publish API secrets in this public repository.
-- Do not call BIOVERSE production-complete until backend, security, accessibility, performance and real-device testing are complete.
-
-Development:
-- Main interface: index.html
-- PWA shell/cache: sw.js
-- Install metadata: manifest.webmanifest
-- Project status and implementation notes: README_HI.txt
-- GitHub Pages deployment workflow: .github/workflows/pages.yml
+This is a live-data website build, not a finished production-scale platform. The outstanding items above must be implemented and tested before calling it complete.
