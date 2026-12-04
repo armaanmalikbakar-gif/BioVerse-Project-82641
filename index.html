@@ -64,4 +64,5 @@ $("themeBtn").addEventListener("click",()=>{const dark=document.body.classList.t
 try{if(localStorage.getItem("bioverse-theme")==="dark"){document.body.classList.add("dark");$("themeBtn").textContent="Light mode"}}catch{}
 
 renderSaved();
+if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(error=>console.warn("BIOVERSE offline cache unavailable:",error)));}
 </script></body></html>
