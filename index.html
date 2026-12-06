@@ -27,6 +27,19 @@ body.dark .cat-icon{background:#382a2d;color:#ee969b}
 .taxon button:hover,.secondary:hover,.pager button:not(:disabled):hover{border-color:var(--accent);color:var(--accent)}
 .saved-item:hover{border-color:var(--accent)}
 :focus-visible{outline-color:#c45a61}
+
+/* BIOVERSE rotating category photography */
+.category{position:relative;isolation:isolate;overflow:hidden;min-height:205px;padding:18px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;color:#fff;text-shadow:0 1px 4px #0009;background:#46515a}
+.category .category-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:0;transition:opacity .8s ease,transform 5s ease;transform:scale(1.025)}
+.category .category-photo.is-visible{opacity:1;transform:scale(1)}
+.category::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#111b25e8 0%,#111b2580 45%,#111b2510 100%)}
+.category .cat-icon{background:#ffffff25;color:#fff;border:1px solid #ffffff50;text-shadow:none;margin-bottom:10px}
+.category strong{font-size:18px;color:#fff}
+.category small{color:#f0f3f5;font-size:12px}
+.category:hover{border-color:#e0787e}
+.category:focus-visible{outline:3px solid #d96a72;outline-offset:3px}
+@media(max-width:700px){.category{min-height:175px;padding:14px}}
+@media(prefers-reduced-motion:reduce){.category .category-photo{transition:none}}
 </style></head>
 <body>
 <header><div class="top"><div><div class="brand">BI<svg class="globe" viewBox="0 0 40 40" role="img" aria-label="Earth"><circle cx="20" cy="20" r="18" fill="#aebbc5" stroke="#e8eef2" stroke-width="1.5"/><path d="M9 10l5-3 4 2 1 4-3 2-1 5-4-1-3-5zm14-3 5 1 4 5-2 3-4-1-3-4zm-4 15 5-2 4 3-1 6-4 4-4-3-2-5z" fill="#536c7c"/><path d="M3 20a17 17 0 0 0 34 0M20 2a17 17 0 0 1 0 36M20 2a17 17 0 0 0 0 36" fill="none" stroke="#e8eef2" stroke-width="1" opacity=".65"/></svg>VERSE</div><div class="tag">DISCOVER THE WORLD OF LIFE</div></div><div class="actions"><label class="quiet" for="languageSelect" style="display:flex;gap:6px;align-items:center">Language <select id="languageSelect" aria-label="Website language" style="background:transparent;color:inherit;border:0;max-width:125px"><option value="en">English</option><option value="hi">Hindi</option><option value="bn">Bengali</option><option value="es">Spanish</option><option value="fr">French</option><option value="de">German</option><option value="ar">Arabic</option><option value="pt">Portuguese</option><option value="zh">Chinese</option><option value="ja">Japanese</option><option value="ru">Russian</option></select></label><button class="quiet" id="themeBtn" type="button">Dark mode</button></div></div>
@@ -135,6 +148,58 @@ async function openDetail(key){$("detailTitle").textContent=t("taxonLoading");$(
 $("closeDetail").addEventListener("click",()=>$("detail").close());
 $("themeBtn").addEventListener("click",()=>{const dark=document.body.classList.toggle("dark");$("themeBtn").textContent=dark?t("light"):t("dark");try{localStorage.setItem("bioverse-theme",dark?"dark":"light")}catch{}});
 try{if(localStorage.getItem("bioverse-theme")==="dark"){document.body.classList.add("dark");$("themeBtn").textContent="Light mode"}}catch{}
+
+
+/* BIOVERSE rotating category photography — real, openly licensed GBIF occurrence images */
+const categoryPhotoSources=[
+ {selector:'#categories button[data-label="animals"]',keys:["1"],label:"Animals"},
+ {selector:'#categories button[data-label="birds"]',keys:["212"],label:"Birds"},
+ {selector:'#categories button[data-label="marine"]',habitat:"MARINE",label:"Marine Life"},
+ {selector:'#categories button[data-label="plants"]',keys:["6"],label:"Plants"},
+ {selector:'#categories button[data-label="insects"]',keys:["216"],label:"Insects"},
+ {selector:'#categories button[data-label="microbes"]',keys:["2","3"],label:"Microbes"}
+];
+const categoryPhotoPools=new Map();
+const categoryPhotoSeen=new Map();
+const isReusablePhoto=media=>media&&media.identifier&&media.type==="StillImage"&&/(CC0|CC_BY_4|creativecommons\.org\/licenses\/by\/4\.0|creativecommons\.org\/publicdomain\/zero\/1\.0)/i.test(media.license||"");
+function installCategoryPhoto(button,media,label){
+ let img=button.querySelector(".category-photo");
+ if(!img){img=document.createElement("img");img.className="category-photo";img.alt="";img.setAttribute("aria-hidden","true");button.prepend(img)}
+ const next=media.identifier;
+ if(img.src===next)return;
+ img.classList.remove("is-visible");
+ const reveal=()=>{img.classList.add("is-visible");button.title=label+" — photo: "+(media.creator||"creator not listed")+"; "+(media.license||"licence not listed")};
+ img.onload=reveal;img.onerror=()=>{img.classList.remove("is-visible")};img.src=next;
+ if(img.complete&&img.naturalWidth)reveal();
+}
+function rotateCategoryPhoto(config){
+ const button=document.querySelector(config.selector),pool=categoryPhotoPools.get(config.label)||[];
+ if(!button||!pool.length)return;
+ let seen=categoryPhotoSeen.get(config.label)||[];
+ let choices=pool.filter((_,i)=>!seen.includes(i));
+ if(!choices.length){seen=[];choices=pool.slice()}
+ const media=choices[Math.floor(Math.random()*choices.length)];
+ const index=pool.indexOf(media);seen.push(index);categoryPhotoSeen.set(config.label,seen);
+ installCategoryPhoto(button,media,config.label);
+}
+async function fetchCategoryPhotoPool(config){
+ const found=[];
+ for(const key of config.keys||[null]){
+  try{
+   const params={media_type:"StillImage",limit:100};
+   if(key)params.taxon_key=key;
+   if(config.habitat)params.habitat=config.habitat;
+   const data=await getJSON(apiUrl("/occurrence/search",params));
+   for(const record of data.results||[])for(const media of record.media||[])if(isReusablePhoto(media)&&!found.some(x=>x.identifier===media.identifier))found.push(media);
+  }catch(error){console.info("BIOVERSE category image source unavailable:",config.label,error)}
+ }
+ if(found.length){categoryPhotoPools.set(config.label,found);rotateCategoryPhoto(config)}
+}
+function startCategoryPhotography(){
+ categoryPhotoSources.forEach(config=>fetchCategoryPhotoPool(config));
+ window.setInterval(()=>categoryPhotoSources.forEach(rotateCategoryPhoto),12000);
+}
+startCategoryPhotography();
 
 renderSaved();
 try{applyLanguage(localStorage.getItem(LANG_KEY)||"en")}catch{applyLanguage("en")}
